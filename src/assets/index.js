@@ -1,5 +1,7 @@
 import logo from "./logo.png";
 import scoe_logo from "./scoe_logo.png";
+import ssgm_logo from "./ssgm_logo.jpeg";
+import mvb_logo from "./mvb_logo.jpeg";
 import backend from "./backend.png";
 import creator from "./creator.png";
 import mobile from "./mobile.png";
@@ -44,6 +46,8 @@ import tripguide from "./tripguide.png";
 export {
   logo,
   scoe_logo,
+  ssgm_logo,
+  mvb_logo,
   backend,
   creator,
   mobile,
