@@ -39,7 +39,7 @@ const Contact = () => {
           from_name: form.name,
           to_name: "Krishna Shelar",
           from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
+          to_email: import.meta.env.VITE_APP_EMAILJS_TO_EMAIL,
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
