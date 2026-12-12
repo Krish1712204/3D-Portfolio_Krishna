@@ -51,12 +51,12 @@ const EducationCard = ({ index, degree, school, date, grade, description, skills
 const Education = () => {
   const educationList = [
     {
-      degree: "B.Tech, Computer Engineering",
+      degree: "B.Tech, Computer Engineering (Honours in AI/ML)",
       school: "Sanjivani COE, Kopargaon",
-      date: "Nov 2022 - Jul 2026",
-      grade: "CGPA: 8.5",
-      skills: "C++ · CSS · SQL · MySQL · DBMS · Data Analysis",
-      description: "Pursuing a degree in Computer Engineering with a strong focus on software engineering, database management, and web development. Active in project development and coding.",
+      date: "2022 - 2026",
+      grade: "CGPA: 8.44 / 10",
+      skills: "Machine Learning · Deep Learning · NLP · SQL · DBMS · Python",
+      description: "Completed a degree in Computer Engineering with Honours in AI/ML, which gave me my base in machine learning, deep learning and NLP. Also built a strong SQL base: 5-star SQL on HackerRank and completed LeetCode SQL 50.",
       logo: scoe_logo
     },
     {

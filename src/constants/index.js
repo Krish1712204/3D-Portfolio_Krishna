@@ -42,10 +42,6 @@ export const navLinks = [
   },
   {
     id: "work",
-    title: "Work",
-  },
-  {
-    id: "experience",
     title: "Experience",
   },
   {
@@ -68,34 +64,34 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Power BI",
-    subtitle: "Dashboard & Analytics",
-    icon: powerbi,
-  },
-  {
-    title: "Agentic AI",
-    subtitle: "AI Systems & Automation",
+    title: "Generative AI",
+    subtitle: "LLMs, GPT-4o & Prompt Engineering",
     icon: ai,
   },
   {
-    title: "SQL",
-    subtitle: "Database & Querying",
+    title: "Text-to-SQL",
+    subtitle: "Conversational Analytics",
     icon: sql,
   },
   {
+    title: "AI Agents",
+    subtitle: "Agents & AI Workflows",
+    icon: "🤖",
+  },
+  {
     title: "Python",
-    subtitle: "Data Processing & ML",
+    subtitle: "Flask, FastAPI & React",
     icon: python,
+  },
+  {
+    title: "Power BI",
+    subtitle: "Dashboards & DAX",
+    icon: powerbi,
   },
   {
     title: "Microsoft Fabric",
     subtitle: "Data Engineering",
     icon: msfabric,
-  },
-  {
-    title: "Adobe Photoshop",
-    subtitle: "Graphic Design & Editing",
-    icon: photoshop,
   },
 ];
 
@@ -156,43 +152,43 @@ const technologies = [
 
 const experiences = [
   {
-    title: "SQL Intern",
-    company_name: "Celebal Technologies",
-    icon: ct,
-    iconBg: "#383E56",
-    date: "June 2025 - August 2025",
-    points: [
-      "Worked with SQL Server to design, modify, and query relational databases using DDL, DML, Joins, and Views.",
-      "Implemented advanced SQL features such as Stored Procedures, Triggers, CTEs, and Window Functions.",
-      "Contributed to a departmental average salary analysis project analyzing employee salary data to compute average salary and employee count.",
-      "Filtered departments where the average salary exceeds the overall average to provide actionable insights for decision-making.",
-      "Tools Used: SQL Server, Power BI, Python, Databricks.",
-    ],
-  },
-  {
-    title: "Data Analytics Trainee & BI Intern",
-    company_name: "ScatterPie Analytics",
-    icon: scatterpie,
-    iconBg: "#E6DEDD",
-    date: "Sep 2025 - Apr 2026",
-    points: [
-      "Worked as a Business Intelligence Intern (On-site, Jan 2026 - Apr 2026) and Data Analytics Trainee (Remote, Sep 2025 - Jan 2026).",
-      "Developed custom Power BI dashboards to translate complex business requirements into clear visualizations.",
-      "Cleaned, transformed, and modeled raw data to build scalable reports.",
-      "Leveraged SQL and Microsoft Power BI to extract, clean, and analyze datasets.",
-      "Developed and optimized analytical queries and data cleaning pipelines in SQL.",
-    ],
-  },
-  {
-    title: "Business Intelligence Intern",
-    company_name: "Techknomatic Services Private Limited",
+    title: "Associate Consultant – AI Product Development",
+    company_name: "Techknomatic Services Pvt. Ltd.",
     icon: tks,
     iconBg: "#ffffff",
-    date: "Apr 2026 - Present",
+    date: "Jul 2026 - Present",
     points: [
-      "Working as a Business Intelligence Intern (On-site).",
-      "Building interactive dashboards and business intelligence reporting solutions using Microsoft Power BI.",
-      "Designing data models and calculating metrics to support core business decisions.",
+      "Lead developer of InsightCanvas, an AI analytics platform; made about 85% of the commits across the backend, LLM layer and UI.",
+      "Designed LLM pipelines (GPT-4o, LiteLLM) that turn plain-English questions into SQL, charts and full dashboards.",
+      "Built a WhatsApp/Telegram AI agent (GPT-4o, Whisper) that turns voice notes in English, Hindi and Marathi into PDF reports.",
+      "Built an OCR-based document verifier that reads PAN details from emails and checks them against a database.",
+      "Presented AI products to leaders and clients; trained teammates through KT sessions and deployment guides.",
+      "Tools Used: Python, Flask, React, TypeScript, LLMs, SQL.",
+    ],
+  },
+  {
+    title: "Power BI Intern",
+    company_name: "Techknomatic Services Pvt. Ltd.",
+    icon: tks,
+    iconBg: "#ffffff",
+    date: "Jan 2026 - Jul 2026",
+    points: [
+      "Built 8+ Power BI dashboards (ITSM, IT assets, insurance sales, receivables) with DAX and data modeling.",
+      "Moved to the AI product team and built an AI predictive analytics chatbot on Microsoft Fabric data.",
+      "Built an AI agent that fetches weather data, compares it with Excel data and emails alerts every 30 minutes.",
+      "Tools Used: Power BI, SQL, Python, FastAPI.",
+    ],
+  },
+  {
+    title: "SQL Intern",
+    company_name: "Celebal Technologies (Remote)",
+    icon: ct,
+    iconBg: "#383E56",
+    date: "Jun 2025 - Aug 2025",
+    points: [
+      "Built SQL pipelines and ETL workflows with stored procedures, CTEs and window functions in SQL Server.",
+      "Placed in the Top 3 of the Celebal Technologies Hackathon.",
+      "Tools Used: SQL Server, Power BI, Python.",
     ],
   },
 ];
@@ -226,67 +222,76 @@ const testimonials = [
 
 const projects = [
   {
-    name: "Car Rent",
+    name: "InsightCanvas",
+    subtitle: "AI Conversational Analytics Platform",
+    emoji: "📊",
+    gradient: "from-[#915EFF] to-[#3b82f6]",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
+      "Ask questions about your data in plain English and get SQL, charts and full AI-built dashboards back. I designed a direct-query architecture for live PostgreSQL and MySQL, tested on 100M+ rows, cutting chart load time from about 20 s to 3–4 s.",
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
+      { name: "llm", color: "blue-text-gradient" },
+      { name: "text-to-sql", color: "green-text-gradient" },
+      { name: "flask", color: "pink-text-gradient" },
+      { name: "react", color: "blue-text-gradient" },
+      { name: "postgresql", color: "green-text-gradient" },
     ],
-    image: carrent,
-    source_code_link: "https://github.com/",
+    label: "Lead Developer · Aug 2026 – Present",
   },
   {
-    name: "Job IT",
+    name: "Live Video Analysis",
+    subtitle: "Construction-Site Safety AI",
+    emoji: "🦺",
+    gradient: "from-[#f59e0b] to-[#ef4444]",
     description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
+      "Computer-vision product that detects safety issues on construction sites. Fixed fall detection for workers lying face-down using the existing pose model with no retraining, and redesigned the web UI.",
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "pink-text-gradient",
-      },
+      { name: "computer-vision", color: "blue-text-gradient" },
+      { name: "pose-model", color: "green-text-gradient" },
+      { name: "docker", color: "pink-text-gradient" },
     ],
-    image: jobit,
-    source_code_link: "https://github.com/",
+    label: "Team of 3 · Dec 2026 – Present",
   },
   {
-    name: "Trip Guide",
+    name: "AI Report Assistant",
+    subtitle: "Voice Notes to PDF Reports",
+    emoji: "🎙️",
+    gradient: "from-[#10b981] to-[#0ea5e9]",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
+      "WhatsApp and Telegram bot: send a voice note in English, Hindi or Marathi and get back a ready PDF report. Whisper turns speech into text and GPT-4o structures it into report sections.",
     tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "supabase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
+      { name: "gpt-4o", color: "blue-text-gradient" },
+      { name: "whisper", color: "green-text-gradient" },
+      { name: "python", color: "pink-text-gradient" },
     ],
-    image: tripguide,
-    source_code_link: "https://github.com/",
+    label: "Jul 2026",
+  },
+  {
+    name: "Smart PAN Verifier",
+    subtitle: "OCR Document Verification",
+    emoji: "🪪",
+    gradient: "from-[#6366f1] to-[#a855f7]",
+    description:
+      "Reads PAN card details from email bodies and attachments using OCR, checks them against a database and supports automatic email replies.",
+    tags: [
+      { name: "ocr", color: "blue-text-gradient" },
+      { name: "python", color: "green-text-gradient" },
+      { name: "automation", color: "pink-text-gradient" },
+    ],
+    label: "Jul 2026",
+  },
+  {
+    name: "AI Predictive Analytics Chatbot",
+    subtitle: "Forecasting on Business Data",
+    emoji: "📈",
+    gradient: "from-[#ec4899] to-[#915EFF]",
+    description:
+      "Chatbot that answers business questions with forecasts, charts and recommendations. Pulls data from Microsoft Fabric and uses ARIMA, LSTM, XGBoost and Prophet models. Tested on 1,000 sample chats.",
+    tags: [
+      { name: "fastapi", color: "blue-text-gradient" },
+      { name: "react", color: "green-text-gradient" },
+      { name: "ms-fabric", color: "pink-text-gradient" },
+    ],
+    label: "May – Jun 2026",
   },
 ];
 

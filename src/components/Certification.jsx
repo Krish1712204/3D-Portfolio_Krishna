@@ -3,9 +3,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
-import { carrent, jobit, tripguide } from "../assets";
 
-const CertificationCard = ({ index, title, issuer, date, description, image, onClick }) => (
+const CertBadge = ({ emoji, gradient, code, className }) => (
+  <div className={`w-full rounded-2xl bg-gradient-to-br ${gradient} flex flex-col justify-center items-center gap-2 ${className}`}>
+    <span className='text-6xl select-none'>{emoji}</span>
+    {code && <span className='text-white font-black text-[22px] tracking-widest'>{code}</span>}
+  </div>
+);
+
+const CertificationCard = ({ index, title, issuer, date, description, image, emoji, gradient, code, onClick }) => (
   <motion.div
     variants={fadeIn("up", "spring", index * 0.4, 0.75)}
     onClick={onClick}
@@ -14,11 +20,15 @@ const CertificationCard = ({ index, title, issuer, date, description, image, onC
     <div className='w-full'>
       {/* Certificate Image Container */}
       <div className='relative w-full h-[200px] overflow-hidden rounded-2xl'>
-        <img
-          src={image}
-          alt={title}
-          className='w-full h-full object-cover group-hover:scale-105 transition-all duration-300'
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            className='w-full h-full object-cover group-hover:scale-105 transition-all duration-300'
+          />
+        ) : (
+          <CertBadge emoji={emoji} gradient={gradient} code={code} className='h-full group-hover:scale-105 transition-all duration-300' />
+        )}
       </div>
 
       {/* Info */}
@@ -44,53 +54,43 @@ const Certification = () => {
 
   const certifications = [
     {
-      title: "C++ Specialization",
-      issuer: "Coursera (University of London)",
-      date: "Issued Dec 2024",
-      description: "Completed the University of London's comprehensive C++ Programming specialization. Mastered Object-Oriented Programming, pointer and reference management, and template architectures for building scalable solutions.",
-      image: carrent,
-      credentialUrl: "https://www.coursera.org/",
+      title: "Microsoft Certified: Fabric Analytics Engineer Associate",
+      issuer: "Microsoft",
+      code: "DP-600",
+      emoji: "🏅",
+      gradient: "from-[#0078d4] to-[#50e6ff]",
+      date: "",
+      description: "Validates skills in designing, building and deploying analytics solutions with Microsoft Fabric: lakehouses, warehouses, data pipelines, semantic models and Power BI reports.",
+      credentialUrl: "",
     },
     {
-      title: "Cloud Computing",
-      issuer: "NPTEL (IIT Kharagpur)",
-      date: "Issued Oct 2024",
-      description: "Completed a full semester NPTEL course on Cloud Computing. Gained hands-on knowledge about distributed systems, virtualization, service models (IaaS, PaaS, SaaS), deployment architectures, and cloud security frameworks.",
-      image: jobit,
-      credentialUrl: "https://nptel.ac.in/",
+      title: "GitHub Certified: Agentic AI Developer",
+      issuer: "GitHub",
+      code: "GH-600",
+      emoji: "🤖",
+      gradient: "from-[#24292f] to-[#915EFF]",
+      date: "",
+      description: "Validates skills in building AI agents and agentic workflows with GitHub tools, from design to safe deployment.",
+      credentialUrl: "",
     },
     {
-      title: "Introduction To Industry 4.0 And Industrial Internet Of Things",
-      issuer: "NPTEL (IIT)",
-      date: "Issued Aug 2024",
-      description: "Focused on Industry 4.0 concepts including smart manufacturing, cyber-physical systems, industrial network protocols, automation frameworks, and the integration of edge computing in industrial operations.",
-      image: tripguide,
-      credentialUrl: "https://nptel.ac.in/",
+      title: "Top 3 – Celebal Technologies Hackathon",
+      issuer: "Celebal Technologies",
+      emoji: "🏆",
+      gradient: "from-[#f59e0b] to-[#ef4444]",
+      date: "2025",
+      description: "My team placed in the top 3 of the Celebal Technologies hackathon during my SQL internship.",
+      credentialUrl: "",
     },
     {
-      title: "AI & Machine Learning Specialist",
-      issuer: "Google / Coursera",
-      date: "Issued Jul 2024",
-      description: "Advanced study of machine learning workflows, model tuning, deep neural network design, computer vision principles, natural language processing models, and production-level ML pipeline deployment.",
-      image: carrent,
-      credentialUrl: "https://www.coursera.org/",
+      title: "5-Star SQL & LeetCode SQL 50",
+      issuer: "HackerRank · LeetCode",
+      emoji: "⭐",
+      gradient: "from-[#10b981] to-[#0ea5e9]",
+      date: "",
+      description: "Earned the 5-star SQL badge on HackerRank and completed the LeetCode SQL 50 study plan.",
+      credentialUrl: "",
     },
-    {
-      title: "Full-Stack Web Development",
-      issuer: "JavaScript Mastery",
-      date: "Issued Jun 2024",
-      description: "Rigorous full-stack training covering advanced React patterns, Next.js page/app routing, Node.js API development, database modeling with MongoDB, security protocols, and state management frameworks.",
-      image: jobit,
-      credentialUrl: "https://www.jsmastery.pro/",
-    },
-    {
-      title: "Data Structure & Algorithms in Java",
-      issuer: "NPTEL (IIT)",
-      date: "Issued May 2024",
-      description: "Mastered memory representations and algorithmic strategies. Experienced in implementing trees, graphs, sorting networks, hash structures, dynamic programming paradigms, and greedy algorithms in Java.",
-      image: tripguide,
-      credentialUrl: "https://nptel.ac.in/",
-    }
   ];
 
   return (
@@ -140,11 +140,15 @@ const Certification = () => {
 
               {/* Certificate Image */}
               <div className='w-full overflow-hidden rounded-2xl shadow-inner mt-4'>
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className='w-full h-auto max-h-[360px] object-contain mx-auto'
-                />
+                {activeCert.image ? (
+                  <img
+                    src={activeCert.image}
+                    alt={activeCert.title}
+                    className='w-full h-auto max-h-[360px] object-contain mx-auto'
+                  />
+                ) : (
+                  <CertBadge {...activeCert} className='h-[220px]' />
+                )}
               </div>
 
               {/* Text Info */}
@@ -152,17 +156,19 @@ const Certification = () => {
                 <h3 className='text-white text-[26px] font-black leading-[32px]'>{activeCert.title}</h3>
                 <p className='text-secondary text-[15px] leading-[24px]'>{activeCert.description}</p>
                 <p className='text-[#915EFF] font-bold text-[14px]'>
-                  Issued by: {activeCert.issuer} — {activeCert.date}
+                  Issued by: {activeCert.issuer}{activeCert.date && ` — ${activeCert.date}`}
                 </p>
               </div>
 
               {/* View Certificate Button */}
+              {activeCert.credentialUrl && (
               <button
                 onClick={() => window.open(activeCert.credentialUrl, "_blank")}
                 className='w-full bg-[#915EFF] hover:bg-[#804dee] text-white font-bold py-4 px-6 rounded-2xl text-[16px] text-center transition-all duration-300 shadow-md shadow-primary mt-2'
               >
                 View Certificate
               </button>
+              )}
             </motion.div>
           </motion.div>
         )}

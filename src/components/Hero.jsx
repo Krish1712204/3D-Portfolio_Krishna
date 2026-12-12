@@ -39,7 +39,7 @@ const Hero = () => {
               Hi, I'm <span className='text-[#915EFF]'>Krishna</span>
             </h1>
             <p className='text-[#dfd9ff] font-medium lg:text-[22px] sm:text-[20px] xs:text-[18px] text-[15px] lg:leading-[32px] mt-2 text-white-100'>
-              I build AI-powered analytics, dashboards, visualizations,<br className='sm:block hidden' /> and data-driven insights.
+              I build Generative AI products with LLMs,<br className='sm:block hidden' /> Text-to-SQL and AI agents on real business data.
             </p>
           </div>
         </div>

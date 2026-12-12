@@ -25,7 +25,7 @@ const ServiceCard = ({ index, title, subtitle, icon }) => {
             <img
               src={icon}
               alt={title}
-              className={`${["Agentic AI", "Microsoft Fabric", "Adobe Photoshop"].includes(title) ? "w-20 h-20" : "w-16 h-16"} object-contain`}
+              className={`${["Generative AI", "Microsoft Fabric"].includes(title) ? "w-20 h-20" : "w-16 h-16"} object-contain`}
             />
           )}
 
@@ -57,7 +57,11 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I am a passionate Data Analyst and AI enthusiast specializing in data analytics, business intelligence, and intelligent automation. I work with tools like Power BI, SQL, Python, and Microsoft Fabric to transform raw data into meaningful insights, interactive dashboards, and data-driven solutions. I am also exploring Agentic AI systems to build intelligent applications that automate analysis, generate insights, and support smarter decision-making.
+        I'm an Associate Consultant at Techknomatic, where I build Generative AI products using large language models (LLMs). I started in data, with a SQL internship at Celebal Technologies and a Power BI internship at Techknomatic, and that background now helps me build AI tools that work with real business data.
+        <br /><br />
+        My main work is InsightCanvas, an AI analytics platform where I'm the main developer. Users ask questions about their data in plain English, and the app uses LLMs and Text-to-SQL to turn them into SQL, charts and full dashboards, running directly on PostgreSQL and MySQL databases with over 100 million rows. I've also built AI agents and workflows, such as a voice-note report assistant (GPT-4o + Whisper) and an OCR document verifier.
+        <br /><br />
+        I'm now growing my skills in RAG, embeddings, vector databases, LangChain, LangGraph and agentic AI, and I'm always happy to connect with people building with GenAI.
       </motion.p>
 
       <div className='mt-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6'>
