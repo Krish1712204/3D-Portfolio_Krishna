@@ -1,28 +1,11 @@
-import { EarthCanvas, BallCanvas, ComputersCanvas, StarsCanvas } from './canvas';
-import Hero from "./Hero";
 import Navbar from "./Navbar";
+import Hero from "./Hero";
 import About from "./About";
 import Experience from "./Experience";
-import Works from "./Works";
-import Feedbacks from "./Feedbacks";
+import Projects from "./Projects";
+import Skills from "./Skills";
+import Certifications from "./Certifications";
 import Contact from "./Contact";
-import CanvasLoader from "./Loader";
-import Education from "./Education";
-import Certification from "./Certification";
+import Footer from "./Footer";
 
-export {
-  Hero,
-  Navbar,
-  About,
-  Experience,
-  Works,
-  Feedbacks,
-  Contact,
-  CanvasLoader,
-  EarthCanvas, 
-  BallCanvas, 
-  ComputersCanvas, 
-  StarsCanvas,
-  Education,
-  Certification
-};
+export { Navbar, Hero, About, Experience, Projects, Skills, Certifications, Contact, Footer };

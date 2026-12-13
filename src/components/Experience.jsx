@@ -1,88 +1,60 @@
-import React from "react";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import { motion } from "framer-motion";
-
-import "react-vertical-timeline-component/style.min.css";
-
-import { styles } from "../styles";
 import { experiences } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
-const ExperienceCard = ({ experience }) => {
-  return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className='flex justify-center items-center w-full h-full'>
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className='w-[75%] h-[75%] object-contain'
+const Experience = () => (
+  <Section
+    id='experience'
+    eyebrow='Experience'
+    title='Where I have worked.'
+    intro='SQL, then business intelligence, then AI products: each step built on the last.'
+    className='bg-white dark:bg-slate-950/40'
+  >
+    <ol className='relative space-y-8 border-l-2 border-slate-200 pl-8 sm:pl-10 dark:border-slate-800'>
+      {experiences.map((exp, i) => (
+        <li key={exp.title} className='relative'>
+          <span
+            className={`absolute -left-[41px] top-6 h-4 w-4 rounded-full border-4 border-white sm:-left-[49px] dark:border-night ${
+              i === 0 ? "bg-accent" : "bg-slate-300 dark:bg-slate-600"
+            }`}
           />
-        </div>
-      }
-    >
-      <div>
-        <h3 className='text-white text-[24px] font-bold'>{experience.title}</h3>
-        <p
-          className='text-secondary text-[16px] font-semibold'
-          style={{ margin: 0 }}
-        >
-          {experience.company_name}
-        </p>
-      </div>
+          <Reveal>
+            <article className='card card-hover p-6 sm:p-7'>
+              <div className='flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'>
+                <div className='flex items-start gap-4'>
+                  <img
+                    src={exp.logo}
+                    alt={exp.company}
+                    className='h-12 w-12 flex-shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1.5 dark:border-slate-700'
+                  />
+                  <div>
+                    <h3 className='font-display text-lg font-bold text-ink sm:text-xl dark:text-white'>{exp.title}</h3>
+                    <p className='mt-0.5 font-medium text-slate-700 dark:text-slate-300'>{exp.company}</p>
+                    <p className='muted text-sm'>{exp.meta}</p>
+                  </div>
+                </div>
+                <span
+                  className={`chip w-fit flex-shrink-0 ${
+                    i === 0 ? "border-blue-200 bg-accent-soft text-accent dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300" : ""
+                  }`}
+                >
+                  {exp.date}
+                </span>
+              </div>
+              <ul className='mt-5 space-y-2 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300'>
+                {exp.points.map((pt) => (
+                  <li key={pt} className='flex gap-3'>
+                    <span className='mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-slate-400' />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  </Section>
+);
 
-      <ul className='mt-5 list-disc ml-5 space-y-2'>
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className='text-white-100 text-[14px] pl-1 tracking-wider'
-          >
-            {point}
-          </li>
-        ))}
-      </ul>
-    </VerticalTimelineElement>
-  );
-};
-
-const Experience = () => {
-  return (
-    <>
-      <span className='hash-span' id='experience'>
-        &nbsp;
-      </span>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>
-          What I have done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} text-center`}>
-          Work Experience.
-        </h2>
-      </motion.div>
-
-      <div className='mt-20 flex flex-col'>
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={`experience-${index}`}
-              experience={experience}
-            />
-          ))}
-        </VerticalTimeline>
-      </div>
-    </>
-  );
-};
-
-export default SectionWrapper(Experience, "work");
+export default Experience;

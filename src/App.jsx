@@ -1,27 +1,19 @@
-import { BrowserRouter } from "react-router-dom";
+import { About, Certifications, Contact, Experience, Footer, Hero, Navbar, Projects, Skills } from "./components";
 
-import { About, Contact, Experience, Hero, Navbar, Works, StarsCanvas, Education, Certification } from "./components";
-
-const App = () => {
-  return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <Experience />
-        <Works />
-        <Education />
-        <Certification />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
-  );
-}
+const App = () => (
+  <>
+    <Navbar />
+    <main>
+      <Hero />
+      <About />
+      <Experience />
+      <Projects />
+      <Skills />
+      <Certifications />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+);
 
 export default App;

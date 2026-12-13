@@ -1,123 +1,131 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
+import { navLinks, profile } from "../constants";
+import { CloseIcon, GithubIcon, LinkedinIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
-const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const useTheme = () => {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (e) {
+      // Storage can be blocked (private mode); the toggle still works.
+    }
+  }, [dark]);
 
-    window.addEventListener("scroll", handleScroll);
+  return [dark, () => setDark((d) => !d)];
+};
 
-    return () => window.removeEventListener("scroll", handleScroll);
+const iconBtn =
+  "inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white";
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [dark, toggleTheme] = useTheme();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <nav
-      className={`w-full flex items-center py-5 fixed top-0 z-20 ${scrolled ? "bg-primary" : "bg-transparent"
-        }`}
+  const ThemeButton = (
+    <button
+      type='button'
+      onClick={toggleTheme}
+      className={iconBtn}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
     >
-      <div className='w-full flex justify-between items-center max-w-full px-4 sm:px-6 md:px-8 mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt='logo' className='w-6 h-6 sm:w-8 sm:h-8 object-contain' />
-          <p className='text-white text-[15px] sm:text-[18px] font-bold cursor-pointer flex whitespace-nowrap items-center'>
-            Krishna Shelar &nbsp;
-            <span className='sm:inline-block hidden whitespace-nowrap'> | Portfolio</span>
-          </p>
-        </Link>
+      {dark ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
 
-        <div className='hidden sm:flex flex-row items-center gap-6'>
-          <ul className='list-none flex flex-row gap-6'>
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-night/85"
+          : "border-b border-transparent"
+      }`}
+    >
+      <nav className='container-page flex h-16 items-center justify-between'>
+        <a href='#top' className='flex items-center gap-2.5' onClick={() => setOpen(false)}>
+          <span className='flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-sm font-extrabold text-white'>
+            KS
+          </span>
+          <span className='font-display text-[17px] font-bold tracking-tight text-ink dark:text-white'>
+            {profile.name}
+          </span>
+        </a>
+
+        <div className='hidden items-center gap-1 md:flex'>
+          <ul className='flex items-center gap-1'>
             {navLinks.map((nav) => (
-              <li
-                key={nav.id}
-                className={`${active === nav.title ? "text-white" : "text-secondary"
-                  } hover:text-white text-[13.5px] font-semibold cursor-pointer transition-colors duration-200`}
-                onClick={() => setActive(nav.title)}
-              >
-                <a href={`#${nav.id}`}>{nav.title}</a>
+              <li key={nav.id}>
+                <a
+                  href={`#${nav.id}`}
+                  className='rounded-lg px-3 py-2 text-[14px] font-medium text-slate-600 transition hover:text-accent dark:text-slate-300 dark:hover:text-blue-400'
+                >
+                  {nav.title}
+                </a>
               </li>
             ))}
           </ul>
-          
-          <div className='flex flex-row gap-4 items-center border-l border-secondary pl-4'>
-            <a href="https://github.com/Krish1712204" target="_blank" rel="noopener noreferrer">
-              <svg className="w-5 h-5 fill-current text-secondary hover:text-white transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/krishna-shelar-75294a255/" target="_blank" rel="noopener noreferrer">
-              <svg className="w-5 h-5 fill-current text-secondary hover:text-white transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
-              </svg>
-            </a>
-          </div>
+          <span className='mx-2 h-6 w-px bg-slate-200 dark:bg-slate-700' />
+          <a href={profile.github} target='_blank' rel='noopener noreferrer' className={iconBtn} aria-label='GitHub'>
+            <GithubIcon />
+          </a>
+          <a href={profile.linkedin} target='_blank' rel='noopener noreferrer' className={iconBtn} aria-label='LinkedIn'>
+            <LinkedinIcon />
+          </a>
+          {ThemeButton}
         </div>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${!toggle ? "hidden" : "flex"
-              } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+        <div className='flex items-center gap-1 md:hidden'>
+          {ThemeButton}
+          <button
+            type='button'
+            className={iconBtn}
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${active === nav.title ? "text-white" : "text-secondary"
-                    }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className='border-t border-slate-200 bg-white px-5 pb-6 pt-2 md:hidden dark:border-slate-800 dark:bg-night'>
+          <ul className='flex flex-col'>
+            {navLinks.map((nav) => (
+              <li key={nav.id}>
+                <a
+                  href={`#${nav.id}`}
+                  onClick={() => setOpen(false)}
+                  className='block rounded-lg px-2 py-3 text-[16px] font-medium text-slate-700 hover:text-accent dark:text-slate-200'
                 >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-              
-              <div className='flex flex-row gap-5 items-center mt-4 pt-4 border-t border-secondary w-full justify-center'>
-                <a href="https://github.com/Krish1712204" target="_blank" rel="noopener noreferrer" onClick={() => setToggle(false)}>
-                  <svg className="w-6 h-6 fill-current text-secondary hover:text-white transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                  </svg>
+                  {nav.title}
                 </a>
-                <a href="https://www.linkedin.com/in/krishna-shelar-75294a255/" target="_blank" rel="noopener noreferrer" onClick={() => setToggle(false)}>
-                  <svg className="w-6 h-6 fill-current text-secondary hover:text-white transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
-                  </svg>
-                </a>
-              </div>
-            </ul>
+              </li>
+            ))}
+          </ul>
+          <div className='mt-3 flex gap-2 border-t border-slate-200 pt-4 dark:border-slate-800'>
+            <a href={profile.github} target='_blank' rel='noopener noreferrer' className={iconBtn} aria-label='GitHub'>
+              <GithubIcon />
+            </a>
+            <a href={profile.linkedin} target='_blank' rel='noopener noreferrer' className={iconBtn} aria-label='LinkedIn'>
+              <LinkedinIcon />
+            </a>
           </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

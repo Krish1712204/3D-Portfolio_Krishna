@@ -1,105 +1,86 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useState } from "react";
 
-import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
 import profileImg from "../assets/prof.jpg";
+import { heroStats, profile } from "../constants";
+import { ArrowRightIcon, DownloadIcon, MapPinIcon } from "./Icons";
+import Reveal from "./Reveal";
 
-const Hero = () => {
-  const [isMobile, setIsMobile] = useState(false);
+// three.js is only downloaded on larger screens, to keep phones fast.
+const HeroModel = lazy(() => import("./HeroModel"));
+
+const useIsDesktop = () => {
+  const query = "(min-width: 1024px)";
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-    setIsMobile(mediaQuery.matches);
-
-    const handleMediaQueryChange = (event) => {
-      setIsMobile(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaQueryChange);
-    };
+    const mq = window.matchMedia(query);
+    const onChange = (e) => setMatch(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  return match;
+};
+
+const Hero = () => {
+  const isDesktop = useIsDesktop();
+
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[80px] sm:top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-col md:flex-row justify-center md:justify-between items-center md:items-start gap-10 md:gap-5`}
-      >
-        {/* Left Side: Greeting Line & Text */}
-        <div className='flex flex-row items-start gap-5 w-full md:w-auto'>
-          <div className='flex flex-col justify-center items-center mt-5'>
-            <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
-            <div className='w-1 sm:h-80 h-40 violet-gradient' />
-          </div>
+    <section id='top' className='relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28'>
+      {/* soft background glow */}
+      <div className='pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-blue-200/40 blur-3xl dark:bg-blue-900/25' />
 
-          <div>
-            <h1 className={`${styles.heroHeadText} text-white`}>
-              Hi, I'm <span className='text-[#915EFF]'>Krishna</span>
-            </h1>
-            <p className='text-[#dfd9ff] font-medium lg:text-[22px] sm:text-[20px] xs:text-[18px] text-[15px] lg:leading-[32px] mt-2 text-white-100'>
-              I build Generative AI products with LLMs,<br className='sm:block hidden' /> Text-to-SQL and AI agents on real business data.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Side: Interactive HTML Profile Photo Overlay */}
-        <motion.div 
-          className='z-10 flex items-center justify-center mt-6 md:mt-0 md:mr-4 lg:mr-8'
-          whileHover={{ 
-            scale: 1.1,
-            y: [0, -10, 0], // gentle hover bounce
-            rotate: [0, 4, -4, 0], // subtle hover tilt
-          }}
-          transition={{ 
-            y: {
-              repeat: Infinity,
-              duration: 2.2,
-              ease: "easeInOut"
-            },
-            rotate: {
-              repeat: Infinity,
-              duration: 3,
-              ease: "easeInOut"
-            },
-            scale: {
-              duration: 0.3
-            }
-          }}
-        >
-          <div className='w-[140px] h-[140px] sm:w-[170px] sm:h-[170px] lg:w-[210px] lg:h-[210px] rounded-full p-[3px] bg-[#915EFF] shadow-lg shadow-[#915EFF]/40 flex items-center justify-center cursor-pointer overflow-hidden transition-all duration-300 hover:bg-[#b197fc] hover:shadow-[#b197fc]/60'>
-            <div 
-              className='w-full h-full rounded-full'
-              style={{
-                backgroundImage: `url(${profileImg})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-              }}
+      <div className='container-page relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]'>
+        <Reveal>
+          <div className='flex items-center gap-3'>
+            <img
+              src={profileImg}
+              alt={profile.name}
+              className='h-14 w-14 rounded-full object-cover ring-4 ring-white shadow-soft dark:ring-slate-800'
             />
+            <span className='inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[13px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'>
+              <MapPinIcon />
+              {profile.location}
+            </span>
           </div>
-        </motion.div>
-      </div>
 
-      {!isMobile && <ComputersCanvas />}
+          <h1 className='mt-7 font-display text-[42px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[68px] dark:text-white'>
+            {profile.name}
+          </h1>
+          <p className='mt-4 font-display text-xl font-bold text-accent sm:text-2xl dark:text-blue-400'>
+            {profile.role}
+          </p>
+          <p className='muted mt-5 max-w-xl text-lg leading-relaxed sm:text-xl'>{profile.tagline}</p>
 
-      <div className='absolute xs:bottom-10 bottom-6 w-full flex justify-center items-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className='w-3 h-3 rounded-full bg-secondary mb-1'
-            />
+          <div className='mt-9 flex flex-wrap gap-3'>
+            <a href='#projects' className='btn-primary'>
+              View projects
+              <ArrowRightIcon className='h-4 w-4' />
+            </a>
+            <a href={profile.resume} download className='btn-secondary'>
+              <DownloadIcon className='h-4 w-4' />
+              Download resume
+            </a>
           </div>
-        </a>
+
+          <dl className='mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-slate-200 pt-8 dark:border-slate-800'>
+            {heroStats.map((s) => (
+              <div key={s.label}>
+                <dt className='whitespace-nowrap font-display text-xl font-extrabold text-ink sm:text-2xl dark:text-white'>{s.value}</dt>
+                <dd className='muted mt-1 text-[13px] leading-snug'>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        {isDesktop && (
+          <div className='relative mx-auto h-[380px] w-[380px]' aria-hidden='true'>
+            <div className='absolute inset-6 rounded-full bg-gradient-to-br from-blue-100 to-white shadow-lift dark:from-slate-800 dark:to-night' />
+            <Suspense fallback={null}>
+              <HeroModel />
+            </Suspense>
+          </div>
+        )}
       </div>
     </section>
   );
