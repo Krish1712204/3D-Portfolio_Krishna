@@ -153,7 +153,7 @@ const technologies = [
 const experiences = [
   {
     title: "Associate Consultant – AI Product Development",
-    company_name: "Techknomatic Services Pvt. Ltd.",
+    company_name: "Techknomatic Services Pvt. Ltd. · Full-time · Pune (On-site)",
     icon: tks,
     iconBg: "#ffffff",
     date: "Jul 2026 - Present",
@@ -167,8 +167,8 @@ const experiences = [
     ],
   },
   {
-    title: "Power BI Intern",
-    company_name: "Techknomatic Services Pvt. Ltd.",
+    title: "Business Intelligence Intern",
+    company_name: "Techknomatic Services Pvt. Ltd. · Internship · Pune (On-site)",
     icon: tks,
     iconBg: "#ffffff",
     date: "Jan 2026 - Jul 2026",
@@ -180,8 +180,21 @@ const experiences = [
     ],
   },
   {
+    title: "Data Analytics Trainee",
+    company_name: "Techknomatic Services Pvt. Ltd. · Apprenticeship · Remote",
+    icon: tks,
+    iconBg: "#ffffff",
+    date: "Sep 2025 - Jan 2026",
+    points: [
+      "Completed a remote data analytics apprenticeship that led to my on-site internship at Techknomatic.",
+      "Worked with Microsoft Power BI and SQL to clean, model and analyse business data.",
+      "Built a strong base in business intelligence (BI) and dashboard design.",
+      "Tools Used: Power BI, SQL, Excel.",
+    ],
+  },
+  {
     title: "SQL Intern",
-    company_name: "Celebal Technologies (Remote)",
+    company_name: "Celebal Technologies · Internship · Remote",
     icon: ct,
     iconBg: "#383E56",
     date: "Jun 2025 - Aug 2025",

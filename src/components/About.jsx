@@ -57,7 +57,7 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm an Associate Consultant at Techknomatic, where I build Generative AI products using large language models (LLMs). I started in data, with a SQL internship at Celebal Technologies and a Power BI internship at Techknomatic, and that background now helps me build AI tools that work with real business data.
+        I'm an Associate Consultant at Techknomatic, where I build Generative AI products using large language models (LLMs). I started in data, with a SQL internship at Celebal Technologies and a Business Intelligence internship at Techknomatic, and that background now helps me build AI tools that work with real business data.
         <br /><br />
         My main work is InsightCanvas, an AI analytics platform where I'm the main developer. Users ask questions about their data in plain English, and the app uses LLMs and Text-to-SQL to turn them into SQL, charts and full dashboards, running directly on PostgreSQL and MySQL databases with over 100 million rows. I've also built AI agents and workflows, such as a voice-note report assistant (GPT-4o + Whisper) and an OCR document verifier.
         <br /><br />
